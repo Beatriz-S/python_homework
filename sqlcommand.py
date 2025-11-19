@@ -1,4 +1,15 @@
-import readline  # Provides command line editing and history
+try:
+    # readline module provides enhanced command line editing and history
+    # It allows arrow keys to navigate command history and edit previous
+    # commands
+    import readline  # noqa: F401 (imported for side effects)
+except (ImportError, OSError):
+    # readline is only available on Unix/Linux/Mac systems
+    # On Windows, this import will fail with ImportError or OSError
+    # We catch the exception and continue because input() still works
+    # fine without readline. The user just won't have arrow key history
+    # navigation, but the SQL shell will function normally
+    pass
 import sqlite3   # For SQL command execution
 import sys
 conn = sqlite3.connect("./db/lesson.db",isolation_level='IMMEDIATE')
