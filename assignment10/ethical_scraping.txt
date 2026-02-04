@@ -1,0 +1,205 @@
+═══════════════════════════════════════════════════════════════════════════
+  TASK 5: ETHICAL WEB SCRAPING ANALYSIS
+  Wikipedia robots.txt Analysis
+═══════════════════════════════════════════════════════════════════════════
+
+Source: https://en.wikipedia.org/robots.txt
+Date Analyzed: February 3, 2026
+
+═══════════════════════════════════════════════════════════════════════════
+QUESTION 1: Which sections of the website are restricted for crawling?
+═══════════════════════════════════════════════════════════════════════════
+
+Wikipedia restricts access to the following sections:
+
+1. BACKEND/API DIRECTORIES:
+   - /w/ (backend scripts and internal tools)
+   - /api/ (API endpoints, except specific allowed ones)
+   - /trap/ (honeypot directory to catch bad bots)
+
+2. SPECIAL PAGES (All Languages):
+   - /wiki/Special: (English)
+   - /wiki/Spezial: (German)
+   - /wiki/Spesial: (Norwegian)
+   - URL-encoded variants of these pages
+
+3. ADMINISTRATIVE & INTERNAL PAGES:
+   - Deletion discussions (/wiki/Wikipedia:Articles_for_deletion/)
+   - Admin candidate discussions (/wiki/Wikipedia:Requests_for_adminship/)
+   - Arbitration pages (/wiki/Wikipedia:Arbitration)
+   - Vandalism reports (/wiki/Wikipedia:Vandalismusmeldung/)
+   - Sockpuppet investigations (/wiki/Wikipedia:Sockpuppet_investigations)
+   - Copyright problems (/wiki/Wikipedia:Copyright_problems)
+   - Spam blacklist discussions
+   - User change requests (/wiki/Wikipedia:Changing_username)
+   - Various administrative noticeboards
+
+4. COMMUNITY GOVERNANCE PAGES:
+   - Administrator elections and recall
+   - Bureaucrat discussions
+   - Mediation and arbitration proceedings
+   - Community sanction discussions
+   - Conflict of interest boards
+
+5. SENSITIVE CONTENT:
+   - CheckUser pages (privacy-related admin tools)
+   - Long-term abuse documentation
+   - Protected titles list
+   - Biographies of living persons noticeboard
+
+6. TESTING AREAS:
+   - Module sandboxes (/wiki/Module:Sandbox)
+   - TemplateStyles sandboxes
+   - Article Incubator pages
+
+7. LANGUAGE-SPECIFIC RESTRICTIONS:
+   - German Wikipedia (dewiki): Quality assurance pages, user blocking pages
+   - English Wikipedia (enwiki): Extensive admin and governance pages
+   - Arabic Wikipedia: Special search pages
+
+EXCEPTIONS (Allowed Despite Restrictions):
+- Mobile API: /w/api.php?action=mobileview&
+- Load scripts: /w/load.php?
+- REST API documentation: /api/rest_v1/?doc
+- Sitemap: /w/rest.php/site/v1/sitemap
+
+═══════════════════════════════════════════════════════════════════════════
+QUESTION 2: Are there specific rules for certain user agents?
+═══════════════════════════════════════════════════════════════════════════
+
+YES - Wikipedia has VERY specific rules for different user agents:
+
+COMPLETELY BLOCKED USER AGENTS:
+--------------------------------
+1. MJ12bot - "Observed spamming large amounts" and "ignoring 429 ratelimit"
+2. Mediapartners-Google* - Advertising-related bot
+3. UbiCrawler - Crawlers not feeding search engines
+4. DOC - Not feeding search engines
+5. Zao - Not feeding search engines
+
+SITE COPYING BOTS (All Disallowed):
+------------------------------------
+6. SiteSnagger
+7. WebStripper
+8. WebCopier
+9. Offline Explorer
+10. Teleport / TeleportPro
+11. WebZIP
+12. HTTrack
+13. Xenu
+14. Download Ninja
+15. WebReaper
+
+PROBLEMATIC CRAWLERS (Disallowed):
+-----------------------------------
+16. sitecheck.internetseer.com
+17. Zealbot
+18. MSIECrawler
+19. linko
+20. larbin
+21. libwww
+22. ZyBORG
+23. fast - "Misbehaving, requests much too fast"
+24. wget - "Sorry, wget in its recursive mode is a frequent problem"
+25. grub-client - "Has been *very* poorly behaved"
+26. k2spider - "Doesn't follow robots.txt anyway"
+27. NPBot - "Hits many times per second, not acceptable"
+
+ALLOWED WORK BOTS:
+------------------
+28. IsraBot - Wikipedia work bot (explicitly allowed)
+29. Orthogaffe - Wikipedia work bot (explicitly allowed)
+
+SPECIAL RATE-LIMITED BOT:
+-------------------------
+30. SemrushBot - Allowed but with "Crawl-delay: 5" seconds
+    (Respects crawl-delay directives to stay within reasonable request rates)
+
+DEFAULT RULE (User-agent: *):
+------------------------------
+All other bots follow the general restrictions listed in Question 1, but are
+allowed to access public article pages with some allowed API endpoints.
+
+KEY OBSERVATION:
+Wikipedia distinguishes between:
+- Legitimate search engine bots (allowed with restrictions)
+- Wikipedia's own work bots (fully allowed)
+- Site copying tools (completely blocked)
+- Rate-limited commercial crawlers (allowed with delays)
+- Misbehaving bots (blocked for violating rate limits)
+
+═══════════════════════════════════════════════════════════════════════════
+QUESTION 3: Purpose of robots.txt and How It Promotes Ethical Scraping
+═══════════════════════════════════════════════════════════════════════════
+
+The robots.txt file serves as a communication protocol between websites and 
+web crawlers, establishing clear boundaries for automated access. It promotes 
+ethical scraping by providing explicit guidelines about which content is 
+publicly accessible versus off-limits (such as administrative pages, user 
+privacy areas, and server-intensive endpoints), allowing responsible bots to 
+respect the website's resources while preventing malicious scrapers from 
+overwhelming servers or accessing sensitive information. By following 
+robots.txt directives, scrapers demonstrate good faith and help maintain a 
+sustainable internet ecosystem where automated data collection coexists with 
+website performance and user privacy protection.
+
+═══════════════════════════════════════════════════════════════════════════
+KEY TAKEAWAYS FROM WIKIPEDIA'S ROBOTS.TXT
+═══════════════════════════════════════════════════════════════════════════
+
+1. PROTECT SERVER RESOURCES
+   - Block aggressive crawlers that request too fast
+   - Implement crawl-delay for legitimate but heavy crawlers
+   - Block recursive downloaders (wget, HTTrack, etc.)
+
+2. PROTECT USER PRIVACY
+   - Block access to user-related admin pages (CheckUser, sock puppet 
+     investigations)
+   - Restrict access to deletion and conflict discussions
+   - Protect biographies of living persons discussions
+
+3. PROTECT CONTENT INTEGRITY
+   - Block site copying tools that download entire websites
+   - Prevent unauthorized content replication
+   - Stop advertising and spam bots
+
+4. DISTINGUISH BOT TYPES
+   - Allow legitimate search engines (with restrictions)
+   - Welcome Wikipedia's own work bots
+   - Block misbehaving commercial crawlers
+   - Set rate limits for acceptable commercial bots
+
+5. PROVIDE CLEAR GUIDELINES
+   - Explicitly list allowed endpoints (mobile API, sitemaps)
+   - Document reasons for blocking specific bots
+   - Give warnings about consequences of misbehavior
+
+═══════════════════════════════════════════════════════════════════════════
+REFLECTION: ETHICAL IMPLICATIONS FOR OUR DURHAM LIBRARY PROJECT
+═══════════════════════════════════════════════════════════════════════════
+
+Durham County Library web scraping project follows ethical guidelines by:
+
+✓ Checking robots.txt before scraping
+✓ Using standard HTTP client (not blocked user-agents)
+✓ Implementing rate limiting (2-3 second delays between requests)
+✓ Only accessing public search results pages
+✓ Avoiding administrative or restricted directories
+✓ Respecting server resources with reasonable request rates
+✓ Identifying our scraper with proper user-agent headers
+✓ Not attempting to download entire site content
+✓ Stopping when encountering errors or blocks
+✓ Using scraped data for educational purposes only
+
+═══════════════════════════════════════════════════════════════════════════
+CONCLUSION
+═══════════════════════════════════════════════════════════════════════════
+
+The robots.txt file is a cornerstone of ethical web scraping. It represents
+a social contract between website operators and bot developers, promoting
+responsible automation while protecting server resources, user privacy, and
+content integrity. By respecting robots.txt directives, we contribute to a
+healthier internet ecosystem where data collection and website operations
+can coexist sustainably.
+
+═══════════════════════════════════════════════════════════════════════════
